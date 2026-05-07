@@ -1,5 +1,9 @@
+import Image from "next/image";
+import Testimonials from "./Testimonials";
+
 // TODO: replace these with the real values
-const LINKEDIN_URL = "https://www.linkedin.com/school/mlr-institute-of-technology/";
+const LINKEDIN_URL =
+  "https://www.linkedin.com/school/mlr-institute-of-technology/posts/?feedView=all";
 const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";
 
 const WEBSITE_URL = "https://mlrit.ac.in";
@@ -10,6 +14,10 @@ export default function Home() {
     <main className="flex flex-1 w-full flex-col items-center px-5 pt-12 pb-10 sm:pt-16">
       <div className="w-full max-w-md flex flex-col items-center">
         <Header />
+
+        <div className="mt-8 w-full">
+          <Testimonials />
+        </div>
 
         <section className="mt-10 w-full flex flex-col gap-3" aria-label="Quick links">
           <LinkCard
@@ -50,19 +58,16 @@ export default function Home() {
 function Header() {
   return (
     <div className="flex flex-col items-center text-center">
-      <div
-        aria-hidden
-        className="h-16 w-16 rounded-full bg-[color:var(--accent-soft)] flex items-center justify-center ring-1 ring-[color:var(--accent)]/20"
-      >
-        <span className="font-[family-name:var(--font-display)] text-[color:var(--accent)] text-2xl font-bold tracking-tight">
-          M
-        </span>
-      </div>
+      <Image
+        src="/MLRIT-LOGO.png"
+        alt="MLR Institute of Technology"
+        width={880}
+        height={220}
+        priority
+        className="h-14 w-auto object-contain"
+      />
 
-      <h1 className="mt-5 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[color:var(--foreground)]">
-        MLRIT
-      </h1>
-      <p className="mt-1.5 text-sm text-[color:var(--foreground-muted)] leading-relaxed max-w-[18rem]">
+      <p className="mt-4 text-sm text-[color:var(--foreground-muted)] leading-relaxed max-w-[18rem]">
         MLR Institute of Technology
       </p>
     </div>
